@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReWild LLC | Conservation in Practice</title>
+<title>ReWild LLC | Native Habitat Specialists</title>
+<meta name="description" content="From urban yards to rural acreage, ReWild helps landowners across Central and North Alabama bring back native habitat through invasive species removal, prescribed fire, and pollinator gardens.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -84,6 +85,27 @@
   footer { background: var(--bark); padding: 2rem 3rem; display: flex; align-items: center; justify-content: space-between; }
   .footer-logo { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 1.1rem; font-weight: 700; }
   .footer-text { font-size: 0.8rem; color: rgba(247,244,238,0.4); letter-spacing: 0.05em; }
+  /* Photo slideshows and owners' photo */
+  .service-card { min-width: 0; }
+  .services .container { max-width: 1280px; }
+  .services-grid { grid-template-columns: repeat(4,1fr); }
+  .slideshow.single .slide-btn, .slideshow.single .slide-count { display: none; }
+  @media (max-width: 1100px) { .services-grid { grid-template-columns: repeat(2,1fr); } }
+  .slideshow { position: relative; margin: -2.5rem -2rem 1.75rem; }
+  .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .slides::-webkit-scrollbar { display: none; }
+  .slides:focus-visible, .slide-btn:focus-visible { outline: 3px solid var(--gold-light); outline-offset: -3px; }
+  .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; aspect-ratio: 4 / 5; }
+  .slide img, .slide video, .owners img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .photo-needed { display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem 3.5rem; background: #3d5c2c; color: var(--cream); font-size: 1rem; }
+  .slide img[src$="burn-7.jpg"] { object-fit: contain; }
+  .slide-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; background: rgba(26,41,16,0.7); color: var(--cream); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .slide-btn:hover { background: var(--forest); color: var(--gold-light); }
+  .slide-btn.prev { left: 0; } .slide-btn.next { right: 0; }
+  .slide-count { position: absolute; right: 0; top: 0; padding: 0.15rem 0.6rem; background: rgba(26,41,16,0.8); color: var(--cream); font-size: 0.85rem; }
+  .owners { margin-bottom: 2rem; }
+  .owners .frame { aspect-ratio: 4 / 3; }
+  .owners figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--text-muted); }
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; }
     .nav-links { display: none; }
@@ -91,12 +113,90 @@
     .services-grid, .process-steps { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 0.5rem; text-align: center; }
   }
+  /* Section layout */
+  section[id] { scroll-margin-top: 4rem; }
+  .btn.solid { background: var(--gold-light); color: var(--text); }
+  .btn.solid:hover { background: var(--cream); border-color: var(--cream); }
+  .btn.dark { border-color: var(--forest); color: var(--forest); }
+  .btn.dark:hover { background: var(--forest); color: var(--cream); }
+  nav { padding: 0 3rem 0 0; background: var(--cream); backdrop-filter: none; transition: box-shadow 0.3s; }
+  nav.scrolled { box-shadow: 0 1px 0 rgba(45,74,30,0.18); }
+  .nav-links a { color: var(--forest); font-weight: 600; }
+  .nav-links a:hover { color: var(--leaf); }
+  .nav-logo { display: block; padding: 4px 20px; line-height: 0; }
+  .nav-logo img { display: block; height: 84px; width: auto; }
+  section[id] { scroll-margin-top: 90px; }
+  .hero { margin-top: 70px; }
+  /* cream bar fades into the smoke at the top of the photo */
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 104px; background: linear-gradient(var(--cream) 0%, var(--cream) 20%, rgba(247,244,238,0.62) 48%, rgba(247,244,238,0.2) 76%, rgba(247,244,238,0) 100%); pointer-events: none; }
+  @media (min-width: 1101px) { .hero { min-height: max(min(90vh, 880px), min(48vw, 880px)) !important; } }
+  @media (max-width: 768px) { nav { padding: 0 1.5rem 0 0; } .nav-logo { padding: 4px 16px; } .nav-logo img { height: 68px; } section[id] { scroll-margin-top: 74px; } }
+  .split .logo { aspect-ratio: auto; max-width: 340px; margin: 0 auto; }
+  .hero { min-height: min(90vh, 880px); align-items: flex-start; text-align: left; padding: 8rem max(2rem, calc((100vw - 1280px) / 2)) 5rem; background: var(--forest); }
+  .hero::before { content: ''; inset: 0; background: linear-gradient(90deg, rgba(26,41,16,0.68) 0%, rgba(26,41,16,0.5) 38%, rgba(26,41,16,0) 60%), url(photos/hero-meadow-4.jpg) 100% 40% / cover; }
+  @media (min-width: 1950px) { .hero::before { inset: 0 0 0 auto; height: 100%; aspect-ratio: 2113 / 1120; -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%); mask-image: linear-gradient(90deg, transparent, #000 25%); } }
+  .hero h1 { max-width: 13em; font-size: clamp(2.4rem,5vw,4.75rem); }
+  .hero-desc { color: var(--cream); font-weight: 400; margin-bottom: 2.25rem; max-width: 520px; }
+  .band { padding: 6rem 2rem; background: var(--cream); }
+  .band.tint { background: #f0ece3; }
+  .band p { font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); max-width: 65ch; }
+  .band p + p { margin-top: 1rem; }
+  .band .btn { margin-top: 2rem; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .split > * { min-width: 0; }
+  .split img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .split figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--text-muted); }
+  .reasons { display: grid; grid-template-columns: repeat(3,1fr); gap: 3rem; margin-top: 2.5rem; }
+  .reasons h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--forest); margin-bottom: 0.6rem; }
+  .plants { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+  .plants li { padding: 0.15rem 0.7rem; background: rgba(26,41,16,0.45); border-radius: 1rem; color: var(--gold-light); font-size: 0.9rem; }
+  .band .source { font-size: 0.85rem; }
+  .track { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--forest); font-weight: 700; }
+  .process .section-title { margin-bottom: 2.5rem; }
+  .process .process-steps { margin-top: 1.75rem; }
+  .garden-note { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(90,138,47,0.3); }
+  .garden-note p { margin-top: 0.75rem; font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); max-width: 65ch; }
+  .who { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; }
+  .who img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 1.25rem; }
+  .who h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--forest); margin-bottom: 0.6rem; }
+  @media (max-width: 640px) { .who { grid-template-columns: 1fr; } }
+  .map { display: block; width: 100%; max-width: 340px; margin: 0 auto; }
+  .map path { fill: rgba(247,244,238,0.14); stroke: var(--forest); stroke-width: 0.5; }
+  .map .al { fill: var(--leaf); }
+  .map .co { fill: none; stroke: rgba(247,244,238,0.18); stroke-width: 0.3; }
+  .map circle { fill: var(--cream); }
+  .map text { fill: var(--cream); font: 400 4.6px 'Source Sans 3', sans-serif; }
+  .map circle.home { fill: var(--gold-light); }
+  .map text.home { fill: var(--gold-light); font-size: 4.8px; font-weight: 600; }
+  .where { background: var(--forest); }
+  .where .section-title { color: var(--cream); }
+  .where p { color: rgba(247,244,238,0.85); }
+  @media (max-width: 768px) {
+    .split, .reasons { grid-template-columns: 1fr; gap: 2rem; }
+    .band { padding: 4rem 1.5rem; }
+  }
+  @media (max-width: 1100px) {
+    .hero { min-height: 600px; padding: 6rem 2rem 3rem; }
+    .hero::before { background: linear-gradient(90deg, rgba(26,41,16,0.72) 0%, rgba(26,41,16,0.55) 38%, rgba(26,41,16,0) 62%), url(photos/hero-meadow-4.jpg) 100% 50% / cover; }
+    .hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.6rem); }
+    .hero-desc { max-width: 40vw; font-size: 1.05rem; line-height: 1.65; }
+  }
+  @media (max-width: 740px) {
+    .hero { min-height: 0; padding-top: 32rem; margin-top: 14px; }
+    .hero::after { top: 3.5rem; height: 84px; }
+    .hero::before { inset: 3.5rem 0 auto auto; height: 30rem; aspect-ratio: 2113 / 1120; background: linear-gradient(transparent 80%, var(--forest)), url(photos/hero-meadow-4.jpg) center / cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%); mask-image: linear-gradient(90deg, transparent, #000 12%); }
+    .hero-desc { max-width: 520px; }
+  }
+  @media (max-width: 520px) {
+    .hero { min-height: 0; padding: 23.5rem 1.5rem 4rem; }
+    .hero::before { inset: 3.5rem 0 auto auto; height: 21rem; aspect-ratio: 2113 / 1120; background: linear-gradient(transparent 80%, var(--forest)), url(photos/hero-meadow-4.jpg) center / cover; -webkit-mask-image: none; mask-image: none; }
+  }
 </style>
 </head>
-<body>
+<body id="top">
 
 <nav>
-  <div class="nav-logo">ReWild LLC</div>
+  <a class="nav-logo" href="#top"><img src="photos/logo-nav-2.png" width="360" height="289" alt="ReWild LLC, back to top"></a>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
     <li><a href="#about">About</a></li>
@@ -106,12 +206,9 @@
 </nav>
 
 <section class="hero">
-  <!-- LOGO: place your logo file named "rewild-logo.png" in the same folder as this index.html -->
-  <img src="rewild-logo.png" alt="ReWild LLC Logo" class="hero-logo">
-  <p class="tagline">Conservation in Practice</p>
-  <h1>Restoring Land.<br><span>Building Resilience.</span></h1>
-  <p class="hero-desc">We work alongside landowners to build resilient ecosystems through applied ecology and adaptive management.</p>
-  <a href="#contact" class="btn">Request a Consultation</a>
+  <h1>Native Habitat<br><span>Specialists</span></h1>
+  <p class="hero-desc">From urban yards to rural acreage, ReWild helps landowners across Central and North Alabama bring back native habitat through invasive species removal, prescribed fire, and pollinator gardens.</p>
+  <a href="#services" class="btn solid">Our Services</a>
 </section>
 
 <section class="services" id="services">
@@ -119,40 +216,140 @@
     <p class="section-label">What We Do</p>
     <h2 class="section-title">Our Services</h2>
     <div class="services-grid">
-      <div class="service-card">
-        <h3>Habitat Management</h3>
-        <p>Invasive species like privet and kudzu can make a landscape unusable for both wildlife and recreation. We use prescribed fire, mechanical removal, and targeted treatment to restore function to your land.</p>
+<div class="service-card">
+        <div class="slideshow">
+          <!-- PHOTOS: one line per photo, files are in the photos folder -->
+          <div class="slides" tabindex="0" role="region" aria-label="Invasive Species Removal photos">
+            <div class="slide"><img src="photos/invasive-1.jpg" alt="Person in a helmet and face shield using a brush cutter in dense brush" loading="lazy"></div>
+            <div class="slide"><img src="photos/invasive-2.jpg" alt="Person standing in a clearing cut into a dense thicket" loading="lazy"></div>
+          </div>
+          <button type="button" class="slide-btn prev" aria-label="Previous Invasive Species Removal photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M13 3L6 10l7 7"/></svg></button>
+          <button type="button" class="slide-btn next" aria-label="Next Invasive Species Removal photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
+          <span class="slide-count" aria-live="polite">1 / 2</span>
+        </div>
+        <h3>Invasive Species Removal</h3>
+        <p>We clear the invasive plants that take over yards and woods around Birmingham and beyond. Mechanical removal and targeted treatment help your land recover.</p>
+        <ul class="plants" aria-label="Invasive plants we remove most"><li>Privet</li><li>Wisteria</li><li>Kudzu</li><li>Nandina</li><li>Autumn olive</li></ul>
       </div>
-      <div class="service-card">
-        <h3>Native Plant Installations</h3>
-        <p>We design and install native plantings scaled to your property and goals, from residential gardens to large conservation plantings that support pollinators, songbirds, and regional wildlife.</p>
+<div class="service-card">
+        <div class="slideshow">
+          <!-- PHOTOS: one line per photo, files are in the photos folder -->
+          <div class="slides" tabindex="0" role="region" aria-label="Prescribed Fire photos">
+            <div class="slide"><img src="photos/burn-5.jpg" alt="Person with a drip torch and rake lighting a fire line in the woods as another person watches through the smoke" loading="lazy"></div>
+            <div class="slide"><img src="photos/burn-1.jpg" alt="Person with a drip torch lighting grass along the edge of a smoky field" loading="lazy"></div>
+            <div class="slide"><img src="photos/burn-6.jpg" alt="Thin line of fire moving through a winter forest at dusk" loading="lazy"></div>
+            <div class="slide"><img src="photos/burn-7.jpg" alt="Field after a burn, with blackened ground among the grass and trees behind" loading="lazy"></div>
+          </div>
+          <button type="button" class="slide-btn prev" aria-label="Previous Prescribed Fire photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M13 3L6 10l7 7"/></svg></button>
+          <button type="button" class="slide-btn next" aria-label="Next Prescribed Fire photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
+          <span class="slide-count" aria-live="polite">1 / 4</span>
+        </div>
+        <h3>Prescribed Fire</h3>
+        <p>We use prescribed fire to restore function to your land, led by Certified Prescribed Burn Managers.</p>
+        <ul class="plants" aria-label="Prescribed fire services"><li>Controlled burns</li><li>Burn plans</li><li>Fuel reduction</li><li>Brush control</li></ul>
       </div>
-      <div class="service-card">
-        <h3>Ecology Research & Consulting</h3>
+<div class="service-card">
+        <div class="slideshow">
+          <!-- PHOTOS: one line per photo, files are in the photos folder -->
+          <div class="slides" tabindex="0" role="region" aria-label="Pollinator Gardens photos">
+            <div class="slide"><img src="photos/plants-5.jpg" alt="Young native shrubs, grasses and flowers in a freshly mulched bed" loading="lazy"></div>
+            <div class="slide"><img src="photos/plants-2.jpg" alt="New front yard bed with young plants, stones and pine straw" loading="lazy"></div>
+            <div class="slide"><img src="photos/plants-4.jpg" alt="Side yard bed with young plants and a stepping stone path" loading="lazy"></div>
+          </div>
+          <button type="button" class="slide-btn prev" aria-label="Previous Pollinator Gardens photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M13 3L6 10l7 7"/></svg></button>
+          <button type="button" class="slide-btn next" aria-label="Next Pollinator Gardens photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
+          <span class="slide-count" aria-live="polite">1 / 3</span>
+        </div>
+        <h3>Pollinator Gardens</h3>
+        <p>Native flowers, shrubs and grasses that feed bees, butterflies and songbirds, from a front yard bed to a larger planting.</p>
+        <ul class="plants" aria-label="Pollinator garden types"><li>Native plants</li><li>Native wildflowers</li><li>Butterfly gardens</li><li>Pollinator meadows</li></ul>
+      </div>
+<div class="service-card">
+        <div class="slideshow">
+          <!-- PHOTOS: one line per photo, files are in the photos folder -->
+          <div class="slides" tabindex="0" role="region" aria-label="Ecology Research &amp; Consulting photos">
+            <div class="slide"><img src="photos/research-1.jpg" alt="Person wearing binoculars standing beside a very large tree in the woods" loading="lazy"></div>
+            <div class="slide"><img src="photos/research-4.jpg" alt="Person holding a yellow measuring tape beside a large tree" loading="lazy"></div>
+            <div class="slide"><img src="photos/research-2.jpg" alt="Hand-drawn field map and colored pencils on a clipboard in the woods" loading="lazy"></div>
+            <div class="slide"><img src="photos/research-3.jpg" alt="Tree marked with pink flagging and blue paint in a misty forest" loading="lazy"></div>
+            <div class="slide"><img src="photos/research-7.jpg" alt="Person holding a small banded sparrow in a grassy field" loading="lazy"></div>
+          </div>
+          <button type="button" class="slide-btn prev" aria-label="Previous Ecology Research &amp; Consulting photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M13 3L6 10l7 7"/></svg></button>
+          <button type="button" class="slide-btn next" aria-label="Next Ecology Research &amp; Consulting photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
+          <span class="slide-count" aria-live="polite">1 / 5</span>
+        </div>
+        <h3>Ecology Research &amp; Consulting</h3>
         <p>From wildlife population monitoring to habitat suitability assessments, we bring field research expertise to bear on real land management decisions.</p>
+        <ul class="plants" aria-label="Research and consulting services"><li>Wildlife surveys</li><li>Habitat assessments</li><li>Land management plans</li></ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="about" id="about">
+<section class="band tint" id="who">
   <div class="container">
-    <div class="about-grid">
-      <div>
-        <p class="section-label">Who We Are</p>
-        <div class="about-accent"></div>
-        <h2 class="section-title">Conservation-focused land stewardship</h2>
-        <p class="section-body">ReWild LLC is a Birmingham-based conservation land management company serving landowners across the Southeast. We work alongside our clients to improve their land for both wildlife and the people who use it, using applied ecology and adaptive management to get results.</p>
-        <div class="philosophy-text">
-          <p>But our work goes beyond removing invasives and installing native plants. We believe the best stewards are the ones who know their land intimately. They look forward to the arrival of the wood thrush every spring, notice when trilliums push up through the leaf litter, and know that deer need browse and cover to make it through the cold months. Aldo Leopold called this a land ethic: the idea that people are not separate from the land but part of it. We want to help our clients develop that relationship.</p>
-        </div>
-      </div>
-      <div>
-        <div class="about-box">
-          <span class="quote-mark">"</span>
-          <p>We don't just consult. We do the work. From prescribed fire to native plant installations, we're boots on the ground alongside you through every step of the restoration process.</p>
-        </div>
-      </div>
+    <h2 class="section-title">Who we work with</h2>
+    <div class="who">
+      <div><img src="photos/who-city.jpg" alt="Person standing in a clearing cut into a thicket, with a house roof visible behind" loading="lazy"><h3>Urban Properties</h3><p>Privet taking over the back fence? Kudzu creeping in from the lot next door? We clear invasive plants from homes and businesses, in town and in the suburbs. Then we can fill the space with a pollinator garden that brings in bees, butterflies and songbirds.</p></div>
+      <div><img src="photos/who-forest.jpg" alt="Line of fire moving through a winter forest at dusk" loading="lazy"><h3>Rural Properties</h3><p>On farms, forests and other large properties, we run prescribed burns, clear invasive plants, create pollinator meadows, and study the wildlife and habitat you have.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="what">
+  <div class="container split">
+    <div>
+    <h2 class="section-title">What is land management?</h2>
+    <p>Land management is long-term, ecology-based care for a property. It begins with a careful look at the plants, wildlife and conditions already there. From that foundation, we use proven tools to restore native habitat and protect the value of the land over time.</p>
+    <p>This work matters at every scale. A well-managed backyard supports songbirds and pollinators. A well-managed forest sustains entire communities of wildlife and stays healthy for the next generation.</p>
+    <a href="#process" class="btn dark">See How It Works</a>
+    </div>
+    <img class="logo" src="photos/logo-2.png" alt="ReWild logo, a fern-like plant curling into flames">
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="container split">
+    <figure><img src="photos/why.jpg" alt="Open field with trees behind it, partly blackened after a prescribed burn" loading="lazy"></figure>
+    <div>
+      <h2 class="section-title">Why manage your land?</h2>
+      <p>Alabama has more recorded extinctions than any state except Hawaii, and habitat loss is a leading cause. About nine in ten acres of the state’s forests are privately owned. The future of our wildlife depends on private landowners, from city lots to large acreage.</p>
+      <p>Early action matters. Invasive plants become more difficult and more costly to control as they spread. Managing your land now protects its health and value for future generations.</p>
+      <p class="source">Sources: NatureServe, Encyclopedia of Alabama, USDA Forest Service</p>
+      <a href="#contact" class="btn dark">Tell Us About Your Land</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="container">
+    <h2 class="section-title">Why ReWild?</h2>
+    <div class="reasons">
+      <div><h3>One team, start to finish</h3><p>The people who walk your property and write your plan are the same people who do the work.</p></div>
+      <div><h3>Certifications and insurance</h3><p>ReWild is led by Certified Prescribed Burn Managers. Our team also holds a commercial forest applicator’s permit in Alabama, and we are fully insured.</p></div>
+      <div><h3>Academic and field background</h3><p>Our team’s background includes a Professional Science Master’s in Environmental Science, prescribed fire training and experience, and field research from wildlife monitoring to habitat assessments.</p></div>
+    </div>
+    <a href="#contact" class="btn dark">Request a Consultation</a>
+  </div>
+</section>
+
+<section class="band where">
+  <div class="container split">
+    <div>
+      <h2 class="section-title">Where we work</h2>
+      <p>We're based in Birmingham and serve landowners across Central and North Alabama, from the Black Belt prairie to the Tennessee line. We can also travel outside this area on a case-by-case basis, so please ask.</p>
+      <a href="#contact" class="btn">Ask About Your Property</a>
+    </div>
+    <svg class="map" viewBox="639.5 377.7 73.2 117.0" role="img" aria-label="Map of Alabama with the service area highlighted, from the Black Belt prairie north to the Tennessee line"><path d="M660.7,474.0L661.0,474.7L660.3,477.0L662.0,478.7L662.5,479.6L665.1,480.9L665.4,481.9L664.6,484.7L665.4,485.9L666.3,486.4L665.2,487.0L664.9,488.5L664.1,489.2L664.7,489.5L663.7,490.1L661.1,491.0L657.6,491.8L655.2,492.0L655.6,491.2L656.5,491.6L658.9,490.9L659.1,490.2L657.2,488.4L655.9,487.8L655.2,486.1L655.7,484.9L655.4,483.1L654.8,482.2L653.4,481.7L652.4,482.7L652.6,483.4L651.9,485.8L652.1,488.9L651.6,490.2L650.5,490.4L650.5,489.6L649.1,489.0L648.0,489.4L647.7,489.0L646.5,489.5L645.5,481.2L644.7,475.3L644.4,472.7L643.5,465.4L642.7,459.5L642.2,455.0L642.4,447.4L642.4,445.5L642.6,439.3L642.7,431.3L642.7,429.9L642.9,423.0L643.0,417.4L643.0,412.6L643.2,405.4L643.2,404.7L643.4,399.3L643.4,396.1L643.5,393.3L643.7,386.2L642.6,385.6L641.6,384.0L641.5,383.7L645.5,383.4L652.5,382.9L659.5,382.3L659.8,382.3L666.6,381.8L667.6,381.7L676.1,380.9L676.3,380.9L684.5,380.1L689.2,379.7L689.9,382.4L691.5,387.7L691.7,388.5L692.1,389.9L693.6,395.2L694.9,399.8L695.6,402.4L696.0,403.8L697.5,409.4L698.6,413.2L698.9,414.4L700.8,421.0L700.9,421.5L702.4,426.8L703.1,427.4L702.9,428.1L703.9,428.9L703.8,429.4L704.5,431.8L705.1,432.5L706.8,434.6L707.1,435.9L707.8,436.5L707.5,437.5L707.3,438.8L708.7,439.2L709.6,439.9L709.1,440.7L707.5,442.1L706.7,443.2L707.1,444.8L707.1,446.5L706.9,447.7L705.9,450.1L706.3,451.4L706.4,451.8L706.6,453.3L708.1,454.9L708.6,457.2L708.2,458.3L708.4,459.2L708.1,460.8L708.3,462.0L707.9,462.8L708.3,464.8L709.9,466.4L710.2,467.1L710.8,468.8L701.4,469.9L701.2,469.9L690.9,471.1L688.0,471.4L684.1,471.8L678.3,472.4L676.4,472.5L669.1,473.2L660.7,474.0ZM648.0,492.4L651.8,491.5L651.9,491.0L652.9,491.8L652.3,492.3L651.6,492.1L649.0,492.6L648.0,492.4Z"/><path class="al" d="M681.3,447.9L681.5,449.9L680.7,449.9L672.9,450.8L671.9,450.9L672.3,453.8L660.9,454.9L658.6,455.2L658.5,454.2L657.6,454.1L657.4,451.5L649.7,452.2L648.8,451.7L648.7,450.8L649.6,450.6L650.5,447.7L650.1,445.4L651.8,444.7L642.4,445.5L642.6,439.3L642.7,431.3L642.7,429.9L642.9,423.0L643.0,417.4L643.0,412.6L643.2,405.4L643.2,404.7L643.4,399.3L643.4,396.1L643.5,393.3L643.7,386.2L642.6,385.6L641.6,384.0L641.5,383.7L645.5,383.4L652.5,382.9L659.5,382.3L659.8,382.3L666.6,381.8L667.6,381.7L676.1,380.9L676.3,380.9L684.5,380.1L689.2,379.7L689.9,382.4L691.5,387.7L691.7,388.5L692.1,389.9L693.6,395.2L694.9,399.8L695.6,402.4L696.0,403.8L697.5,409.4L698.6,413.2L698.9,414.4L700.8,421.0L700.9,421.5L702.4,426.8L703.1,427.4L702.9,428.1L703.9,428.9L703.8,429.4L704.5,431.8L705.1,432.5L706.8,434.6L707.1,435.9L707.8,436.5L707.5,437.5L707.3,438.8L708.7,439.2L709.6,439.9L709.1,440.7L707.5,442.1L706.7,443.2L707.1,444.8L704.5,445.1L702.9,443.4L700.0,443.7L699.7,443.9L700.0,446.7L698.4,446.9L698.4,447.3L696.9,447.5L696.0,450.3L693.4,450.5L693.2,448.6L691.4,448.8L691.1,447.0L689.1,447.1L689.3,449.0L685.6,449.4L683.5,449.6L683.3,447.7L681.3,447.9Z"/><path class="co" d="M662.4,389.3L666.3,391.3L668.5,391.8M668.5,391.8L670.0,390.8L670.8,391.5L671.9,390.7L672.9,391.5M672.9,391.5L672.7,395.5L672.9,397.0M672.9,397.0L663.1,397.8M663.1,397.8L662.4,389.3M672.9,442.1L673.3,442.8L673.7,442.0L673.5,440.8L674.6,440.5L675.3,441.6L675.8,440.5L676.6,441.0L678.9,441.4M678.9,441.4L679.4,441.7L679.3,442.7L680.8,443.5L681.3,447.9M672.9,450.8L672.7,448.8L671.8,448.9M671.8,448.9L671.4,444.9L673.2,444.7L672.1,443.7L672.9,442.1M648.3,408.1L654.1,407.7M654.1,407.7L654.2,408.7L656.2,408.6L656.6,412.6L658.6,412.5L658.7,414.5M658.7,414.5L654.8,414.7L654.2,415.4L654.4,416.7L651.1,416.9M651.1,416.9L649.1,417.1M649.1,417.1L648.3,408.1M653.4,398.8L655.3,398.7M655.3,398.7L663.1,398.1M663.1,398.1L663.7,405.1L663.0,405.1M663.0,405.1L656.5,405.6L654.0,405.7M654.0,405.7L653.4,398.8M667.9,431.2L670.6,430.9L670.1,426.1M670.1,426.1L670.0,425.6L675.1,425.1L676.3,426.2L677.0,426.1M677.0,426.1L677.2,428.2L678.0,429.3L678.6,429.5L678.6,430.7L680.3,431.9M680.3,431.9L679.6,432.0L679.7,433.0M679.7,433.0L674.0,433.6L674.1,434.6L670.2,434.9M670.2,434.9L668.3,435.1L668.2,433.6M668.2,433.6L667.9,431.2M661.8,416.2L663.3,415.1L662.9,414.6L663.3,413.8L664.9,413.3L665.5,412.6L665.8,409.9L666.8,409.5L667.1,408.8M667.1,408.8L668.3,408.1L670.6,407.9L672.9,409.4L674.2,409.3M674.2,409.3L674.8,409.2L675.4,411.7L675.0,412.5L675.1,413.9L675.8,414.2M675.8,414.2L674.3,416.1L673.2,416.2L672.3,417.5L671.7,417.5L671.3,418.7L670.4,418.9L670.4,419.6L669.4,419.7L668.7,421.0L667.7,421.8L666.9,421.9M666.9,421.9L666.2,422.0M666.2,422.0L666.1,421.3L664.3,420.8L663.5,419.7L662.8,419.5L662.3,418.4L661.1,418.0L660.7,416.8L661.6,416.9L661.8,416.2M688.3,413.9L688.0,414.5L689.7,414.5L690.0,413.8L692.2,413.6M692.2,413.6L693.0,422.4M693.0,422.4L687.0,423.1L686.4,423.5M686.4,423.5L686.3,423.2L683.2,423.5M683.2,423.5L683.1,421.5L684.0,421.4L683.8,419.1L686.4,418.8L686.3,416.8L687.2,416.4L687.3,414.0L688.3,413.9M694.2,422.3L700.9,421.5M703.8,429.4L700.9,429.9L700.7,430.2L695.1,430.9M695.1,430.9L694.2,422.3M678.5,404.8L679.2,403.6L679.8,404.1L680.7,403.5L681.3,404.0L682.0,405.4L682.5,405.2L683.5,406.6M683.5,406.6L684.1,408.3L682.4,409.7L682.4,410.4M682.4,410.4L681.3,410.3L682.0,410.9L681.9,412.4L681.2,412.6L681.9,413.6L681.2,414.8L680.3,414.5L679.9,415.9L678.7,417.4M678.7,417.4L678.5,414.9L676.6,415.1L676.5,414.1L675.8,414.2M674.2,409.3L674.1,408.4L677.2,407.4L678.3,406.1L678.5,404.8M659.8,382.3L660.1,386.5L659.0,387.6L659.3,387.9M659.3,387.9L658.7,388.1L657.7,387.2L656.2,387.2M656.2,387.2L654.3,386.6L651.1,388.3L650.7,389.0L648.8,389.2L647.1,387.9L646.4,386.5L644.7,385.8L643.7,386.2M682.2,392.1L683.1,391.9L686.8,388.2L688.2,385.3L688.8,385.0L689.2,383.2L689.9,382.4M692.1,389.9L691.0,391.0L691.1,392.0L690.2,393.8L687.9,396.5L686.7,397.0L686.8,398.0M686.8,398.0L681.9,398.5M681.9,398.5L681.3,393.3L682.2,392.1M645.9,429.5L646.3,428.5L648.2,428.5L648.5,427.7L649.6,427.3L650.1,426.4L651.9,425.4M651.9,425.4L652.2,428.5L654.5,428.3L654.5,428.5M654.5,428.5L653.9,429.2L654.3,429.9L653.5,430.4L652.5,432.0L653.0,433.2L652.0,434.3L653.2,434.5L652.9,435.4L653.5,435.3L653.3,437.2L654.9,438.1L653.9,438.3L653.6,439.6M653.6,439.6L652.8,439.5M652.8,439.5L651.8,438.2L652.5,437.5L651.2,437.4L648.9,438.5L648.3,437.9L648.7,436.1L648.2,436.4L647.5,434.5L648.1,434.4L646.5,432.7L645.3,431.2L645.9,431.0L645.9,429.5M695.6,402.4L693.8,402.8L693.2,403.2M693.2,403.2L693.2,402.9L689.3,403.0M689.3,403.0L689.3,402.6L687.9,400.2L687.0,400.0L686.8,398.0M656.2,387.2L656.4,389.3L656.2,390.4L655.3,391.3L654.8,392.7M654.8,392.7L643.5,393.3M680.4,439.8L681.6,439.1L682.2,438.3L683.5,437.5L684.5,438.7L685.7,438.7L687.3,439.1L687.7,438.8M687.7,438.8L688.5,440.6L690.0,441.9M690.0,441.9L688.8,442.0L688.6,442.6L689.1,447.1M678.9,441.4L679.5,439.9L680.4,439.8M678.5,401.2L680.4,399.0L682.0,398.8L681.9,398.5M689.3,403.0L689.3,403.8L687.3,403.5L686.4,403.9L686.5,404.8L685.1,404.7L684.8,405.9L683.5,406.6M678.5,404.8L677.6,404.9L678.2,403.8L678.1,402.6L678.5,401.2M654.8,392.7L655.3,398.7M653.4,398.8L643.4,399.3M680.3,431.9L687.2,431.1M687.2,431.1L689.6,430.9L689.2,432.7L689.7,433.3L690.1,436.8M690.1,436.8L690.1,437.9L688.6,437.9L687.7,438.8M680.4,439.8L679.7,433.0M660.3,431.0L662.2,430.8L662.3,431.8L667.9,431.2M668.2,433.6L667.9,436.2L667.3,437.4L666.9,439.3L661.0,439.9L661.4,443.9L660.5,444.0M660.5,444.0L659.5,444.1L659.1,440.1M659.1,440.1L658.8,436.2L659.7,436.1L659.4,432.1L660.4,432.0L660.3,431.0M693.2,403.2L693.3,404.4L692.0,404.5L691.5,405.6L692.5,405.5L692.5,406.5L691.7,407.3L691.9,410.1L691.7,410.6L690.1,411.4L690.2,412.4L689.2,412.5M689.2,412.5L689.2,411.9L685.5,412.2L684.9,411.9L684.2,410.4L682.4,410.4M670.2,434.9L670.8,437.1L670.7,437.8L671.8,439.7L672.5,440.2L672.2,440.8L672.9,442.1M671.8,448.9L666.6,449.4L666.3,448.5L665.4,448.3L663.5,446.2L662.7,446.3L662.1,445.4L660.6,445.0M660.6,445.0L660.5,444.0M642.7,429.9L645.9,429.5M652.8,439.5L651.9,439.8L650.6,441.4L649.6,442.1L649.4,443.4L650.9,444.0L651.8,444.7M692.2,413.6L697.7,413.1L698.6,413.2M694.2,422.3L693.0,422.4M667.6,381.7L668.5,391.8M662.4,389.3L661.7,388.5L660.0,387.7L659.3,387.9M672.9,391.5L673.4,392.5L674.6,392.9L675.4,392.7L675.9,391.8L676.9,391.9L677.4,390.2L676.9,389.8M676.9,389.8L680.2,389.5L680.4,391.3L681.3,391.2L681.6,392.4L682.2,392.1M678.5,401.2L675.4,397.8M675.4,397.8L674.8,396.9L672.9,397.0M690.0,441.9L690.8,441.4L691.3,442.7L699.3,441.8M699.3,441.8L699.7,443.7L700.0,443.7M698.9,437.8L700.9,437.5L700.6,436.2L705.8,435.6L705.7,434.8L706.8,434.6M699.3,441.8L698.9,437.8M678.7,417.4L679.5,418.2L679.1,418.6L679.4,419.5L678.0,420.0L678.1,420.7L676.9,422.5L677.8,423.6L677.3,424.2M677.3,424.2L677.0,424.5L677.0,426.1M670.1,426.1L669.1,425.9L668.3,425.2L668.2,423.8L667.1,423.7L666.9,421.9M653.6,439.6L655.2,439.5L655.3,440.5L659.1,440.1M660.6,445.0L659.6,445.3L659.9,448.1L657.9,448.2L658.2,451.1L657.4,451.5M654.5,428.5L660.0,428.1M660.0,428.1L660.3,431.0M643.2,405.4L647.3,405.2L648.1,405.8L648.3,408.1M649.1,417.1L643.0,417.4M651.1,416.9L651.9,425.4M677.3,424.2L683.2,423.5M686.4,423.5L687.2,431.1M663.0,405.1L663.8,405.8L664.3,407.4L665.9,407.2L666.8,407.9M666.8,407.9L667.1,408.8M661.8,416.2L660.9,416.3L660.7,414.6L658.7,414.5M654.1,407.7L654.0,405.7M698.9,437.8L698.6,435.8L697.6,435.9L694.2,434.7L693.5,434.1M693.5,434.1L693.2,431.8L695.1,430.9M660.0,428.1L661.9,427.9L661.9,425.9L662.4,424.9L663.9,424.8L663.8,423.3L664.6,422.4L665.5,422.6L666.2,422.0M688.3,413.9L689.2,412.5M676.3,380.9L677.3,381.8L676.1,382.1L676.5,382.6L675.8,383.6L676.4,384.6L676.0,386.8L676.2,389.1L676.9,389.8M666.8,407.9L667.6,407.4L667.4,406.6L669.2,405.4L669.8,405.4L671.2,403.3L671.1,402.3L672.9,401.3L674.2,398.1L675.4,397.8M663.1,397.8L663.1,398.1M690.1,436.8L691.8,436.6L691.6,434.7L693.2,434.5L693.5,434.1"/><circle class="" cx="671.8" cy="387.3" r="1.2"/><text class="" x="669.2" y="389.1" text-anchor="end">Huntsville</text><circle class="home" cx="670.6" cy="415.3" r="2"/><text class="home" x="673.6" y="417.1" text-anchor="start">Birmingham</text><circle class="" cx="656.8" cy="423.7" r="1.2"/><text class="" x="659.8" y="425.5" text-anchor="start">Tuscaloosa</text><circle class="" cx="682.6" cy="440.5" r="1.2"/><text class="" x="680.0" y="442.3" text-anchor="end">Montgomery</text></svg>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="container split">
+    <figure><img src="photos/owners-2.jpg" alt="Carter Bauman and Ben Beadore, owners of ReWild LLC, standing in a newly planted native garden beside a city street" loading="lazy"><figcaption>Owners Carter Bauman and Ben Beadore</figcaption></figure>
+    <div>
+      <h2 class="section-title">Our mission</h2>
+      <p>ReWild exists to address the loss of biodiversity in our state and region, and to educate and assist landowners with native habitat restoration through effective land management practices. We teach others to care for their land and leave it better for future generations.</p>
     </div>
   </div>
 </section>
@@ -161,6 +358,7 @@
   <div class="container">
     <p class="section-label">How It Works</p>
     <h2 class="section-title">Our Process</h2>
+    <h3 class="track">Land management</h3>
     <div class="process-steps">
       <div class="step">
         <div class="step-num">01</div>
@@ -170,13 +368,17 @@
       <div class="step">
         <div class="step-num">02</div>
         <h3>Management Plan</h3>
-        <p>We develop a detailed, science-based management plan, a clear roadmap that takes the guesswork out of restoration.</p>
+        <p>We develop a detailed, ecology-based management plan, a clear roadmap that takes the guesswork out of restoration.</p>
       </div>
       <div class="step">
         <div class="step-num">03</div>
         <h3>Implementation & Ongoing Support</h3>
         <p>We do the work or guide you through it. Either way, we stay engaged to ensure the land responds and thrives.</p>
       </div>
+    </div>
+    <div class="garden-note">
+      <h3 class="track">Pollinator gardens</h3>
+      <p>Every garden is different, so we start with a visit to your yard and a conversation about what you'd like to see growing there. From there, we'll work out a plan that fits your space and budget.</p>
     </div>
   </div>
 </section>
@@ -207,7 +409,7 @@
       </div>
       <div class="contact-right">
         <h3 class="section-title">Request a Consultation</h3>
-        <p>Whether you're managing a few acres or a few hundred, tell us about your land and we'll be in touch.</p>
+        <p>Whether you have a city lot or a few hundred acres, tell us about your property and we'll be in touch.</p>
         <form id="consultation-form">
           <div class="form-group">
             <label for="name">Name</label>
@@ -243,6 +445,30 @@
 </footer>
 
 <script>
+  document.querySelectorAll('.slideshow').forEach(function(show) {
+    const track = show.querySelector('.slides');
+    const count = show.querySelector('.slide-count');
+    const total = track.children.length;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const at = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = n => track.scrollTo({ left: ((n + total) % total) * track.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    show.querySelector('.prev').addEventListener('click', () => go(at() - 1));
+    show.querySelector('.next').addEventListener('click', () => go(at() + 1));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); }
+    });
+    track.addEventListener('scroll', () => {
+      const text = (at() + 1) + ' / ' + total;
+      if (count.textContent !== text) {
+        {
+        count.textContent = text;
+        track.querySelectorAll('video').forEach(v => v.pause());
+      }
+      }
+    });
+  });
+
   document.getElementById('consultation-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     const form = e.target;
@@ -280,5 +506,6 @@
     }
   });
 </script>
+<script>addEventListener("scroll",function(){document.querySelector("nav").classList.toggle("scrolled",scrollY>40)},{passive:true})</script>
 </body>
 </html>
